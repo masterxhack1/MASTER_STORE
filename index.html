@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTER STORE - متجر شحن الألعاب</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="prices.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar glassmorphism">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gamepad"></i>
+                <span>MASTER STORE</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#games">الألعاب</a></li>
+                <li><a href="#support">الدعم</a></li>
+                <li><a href="#about">من نحن</a></li>
+            </ul>
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">DIGITAL GAME TOP-UP</h1>
+            <p class="hero-subtitle">شحن سريع وآمن لجميع الألعاب</p>
+            <button class="cta-button glassmorphism">ابدأ الشحن الآن</button>
+        </div>
+        <div class="floating-elements">
+            <div class="floating-icon"><i class="fas fa-coins"></i></div>
+            <div class="floating-icon"><i class="fas fa-trophy"></i></div>
+            <div class="floating-icon"><i class="fas fa-star"></i></div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section">
+        <div class="container">
+            <h2 class="section-title">انضم إلى مجتمعنا</h2>
+            <div class="community-grid">
+                <div class="community-card glassmorphism">
+                    <div class="community-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>مجموعات WhatsApp</h3>
+                    <p>انضم إلى مجموعاتنا للحصول على آخر العروض والتحديثات</p>
+                    <div class="whatsapp-groups">
+                        <a href="https://chat.whatsapp.com/EMMvh6dwZrLKfHpihDnL32" target="_blank" class="group-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            المجموعة الأولى
+                        </a>
+                        <a href="https://chat.whatsapp.com/HGzTXHKAdswKk58Te9Wv9p?mode=ac_t" target="_blank" class="group-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            المجموعة الثانية
+                        </a>
+                        <a href="https://chat.whatsapp.com/GQaXGLqlLjt87X2NqDhQ0G?mode=ac_t" target="_blank" class="group-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            المجموعة الثالثة
+                        </a>
+                        <a href="https://chat.whatsapp.com/Bzt1nSeMmTN29baDJTzZcW?mode=ac_t" target="_blank" class="group-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            المجموعة الرابعة
+                        </a>
+                        <a href="https://chat.whatsapp.com/GYY9W65JcvU4f6bolQ2UNk?mode=ac_t" target="_blank" class="group-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            المجموعة الخامسة
+                        </a>
+                    </div>
+                </div>
+
+                <div class="community-card glassmorphism">
+                    <div class="community-icon">
+                        <i class="fab fa-facebook"></i>
+                    </div>
+                    <h3>آراء عملائنا</h3>
+                    <p>اطلع على تجارب وآراء عملائنا السابقين لتطمئن قبل الشراء</p>
+                    <a href="https://www.facebook.com/share/p/15zUy5nLg2/" target="_blank" class="testimonial-btn">
+                        <i class="fab fa-facebook"></i>
+                        اطلع على آراء العملاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="games-section">
+        <div class="container">
+            <h2 class="section-title">اختر لعبتك المفضلة</h2>
+            <div class="games-grid">
+                <!-- FC Mobile Card -->
+                <div class="game-card glassmorphism" data-game="fc-mobile">
+                    <div class="game-image">
+                        <img src="images/O9FuwX2D9g2G.jpg" alt="FC Mobile">
+                    </div>
+                    <div class="game-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3>FC MOBILE</h3>
+                    <p>شحن نقاط FC Mobile</p>
+                    <div class="prices">
+                        <div class="price-item">40 نقطة - 35 جنيه</div>
+                        <div class="price-item">100 نقطة - 75 جنيه</div>
+                        <div class="price-item">500 نقطة - 300 جنيه</div>
+                    </div>
+                    <button class="buy-button" onclick="window.location.href='fc-mobile.html'">عرض جميع الأسعار</button>
+                </div>
+
+                <!-- FC Points Card -->
+                <div class="game-card glassmorphism" data-game="fc-points">
+                    <div class="game-image">
+                        <img src="images/QDEA4OV6VsTL.jpg" alt="FC Points">
+                    </div>
+                    <div class="game-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>FC POINTS</h3>
+                    <p>شحن نقاط FC الخضراء</p>
+                    <div class="prices">
+                        <div class="price-item">48 نقطة - 35 جنيه</div>
+                        <div class="price-item">120 نقطة - 75 جنيه</div>
+                        <div class="price-item">624 نقطة - 295 جنيه</div>
+                    </div>
+                    <button class="buy-button" onclick="window.location.href='fc-points.html'">عرض جميع الأسعار</button>
+                </div>
+
+                <!-- PES eFootball Card -->
+                <div class="game-card glassmorphism" data-game="pes">
+                    <div class="game-image">
+                        <img src="images/r5kdYDDhrXoV.png" alt="PES eFootball">
+                    </div>
+                    <div class="game-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>PES (eFootball)</h3>
+                    <p>شحن نقاط PES</p>
+                    <div class="prices">
+                        <div class="price-item">130 نقطة - 70 جنيه</div>
+                        <div class="price-item">300 نقطة - 155 جنيه</div>
+                        <div class="price-item">550 نقطة - 245 جنيه</div>
+                    </div>
+                    <button class="buy-button" onclick="window.location.href='pes.html'">عرض جميع الأسعار</button>
+                </div>
+
+                <!-- Free Fire Card -->
+                <div class="game-card glassmorphism" data-game="freefire">
+                    <div class="game-image">
+                        <img src="images/qVHPsl2SpJvQ.jpg" alt="Free Fire">
+                    </div>
+                    <div class="game-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>FREE FIRE</h3>
+                    <p>شحن جواهر فري فاير</p>
+                    <div class="prices">
+                        <div class="price-item">100 جوهرة - 55 جنيه</div>
+                        <div class="price-item">200 جوهرة - 110 جنيه</div>
+                        <div class="price-item">310 جوهرة - 150 جنيه</div>
+                    </div>
+                    <button class="buy-button" onclick="window.location.href='freefire.html'">عرض جميع الأسعار</button>
+                </div>
+
+                <!-- PUBG Card -->
+                <div class="game-card glassmorphism" data-game="pubg">
+                    <div class="game-image">
+                        <img src="images/kW5IHMtSXT4M.jpg" alt="PUBG Mobile">
+                    </div>
+                    <div class="game-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3>PUBG</h3>
+                    <p>شحن شدات ببجي موبايل</p>
+                    <div class="prices">
+                        <div class="price-item">325 شدة - 220 جنيه</div>
+                        <div class="price-item">385 شدة - 280 جنيه</div>
+                        <div class="price-item">660 شدة - 430 جنيه</div>
+                    </div>
+                    <button class="buy-button" onclick="window.location.href='pubg.html'">عرض جميع الأسعار</button>
+                </div>
+
+                <!-- TikTok Card -->
+                <div class="game-card glassmorphism" data-game="tiktok">
+                    <div class="game-image">
+                        <img src="images/XhJWCmi3y8bK.png" alt="TikTok">
+                    </div>
+                    <div class="game-icon">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <h3>TikTok</h3>
+                    <p>شحن عملات تيك توك</p>
+                    <div class="prices">
+                        <div class="price-item">70 عملة - 55 جنيه</div>
+                        <div class="price-item">350 عملة - 230 جنيه</div>
+                        <div class="price-item">700 عملة - 430 جنيه</div>
+                    </div>
+                    <button class="buy-button" onclick="window.location.href='tiktok.html'">عرض جميع الأسعار</button>
+                </div>
+
+                <!-- Roblox Card -->
+                <div class="game-card glassmorphism" data-game="roblox">
+                    <div class="game-image">
+                        <img src="images/GNsC2aY8MrRA.jpg" alt="Roblox">
+                    </div>
+                    <div class="game-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>ROBLOX</h3>
+                    <p>شحن روبوكس</p>
+                    <div class="prices">
+                        <div class="price-item">80 روبوكس - 55 جنيه</div>
+                        <div class="price-item">400 روبوكس - 240 جنيه</div>
+                        <div class="price-item">800 روبوكس - 470 جنيه</div>
+                    </div>
+                    <button class="buy-button" onclick="window.location.href='roblox.html'">عرض جميع الأسعار</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content glassmorphism">
+            <span class="close">&times;</span>
+            <h2>إتمام عملية الشحن</h2>
+            
+            <div class="payment-step" id="step1">
+                <h3>اختر طريقة الدفع</h3>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="vodafone">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>فودافون كاش</span>
+                        <div class="payment-number">01092376753</div>
+                    </div>
+                    <div class="payment-method" data-method="orange">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>أورانج كاش</span>
+                        <div class="payment-number">01273075752</div>
+                    </div>
+                </div>
+                <button id="nextStep" class="next-button" disabled>التالي</button>
+            </div>
+
+            <div class="payment-step" id="step2" style="display: none;">
+                <h3>تأكيد الدفع</h3>
+                <div class="upload-section">
+                    <label for="screenshot">ارفع صورة التحويل:</label>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>اضغط هنا لرفع الصورة أو اسحبها</p>
+                        <input type="file" id="screenshot" accept="image/*">
+                    </div>
+                    <div id="imagePreview"></div>
+                </div>
+                
+                <div class="game-id-section">
+                    <label for="gameId">معرف اللعبة أو الحساب:</label>
+                    <input type="text" id="gameId" placeholder="أدخل معرف اللعبة أو الحساب">
+                </div>
+                
+                <div class="phone-section">
+                    <label for="phoneNumber">رقم الهاتف المحول منه:</label>
+                    <input type="text" id="phoneNumber" placeholder="أدخل رقم الهاتف الذي تم التحويل منه">
+                </div>
+                
+                <button id="submitOrder" class="submit-button">إرسال الطلب</button>
+            </div>
+
+            <div class="payment-step" id="step3" style="display: none;">
+                <div class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>تم إرسال طلبك بنجاح!</h3>
+                    <p>جاري المراجعة والشحن...</p>
+                    <p>رقم الطلب: <span id="orderId"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Section -->
+    <section id="support" class="support-section">
+        <div class="container">
+            <h2 class="section-title">الدعم الفني</h2>
+            <div class="support-grid">
+                <div class="support-card glassmorphism">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>واتساب</h3>
+                    <p>01092376753</p>
+                </div>
+                <div class="support-card glassmorphism">
+                    <i class="fab fa-telegram"></i>
+                    <h3>تليجرام</h3>
+                    <p>@masterstore_support</p>
+                </div>
+                <div class="support-card glassmorphism">
+                    <i class="fab fa-facebook"></i>
+                    <h3>فيسبوك</h3>
+                    <p>Master Store Egypt</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer glassmorphism">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>MASTER STORE</span>
+                </div>
+                <p>متجرك الموثوق لشحن جميع الألعاب</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

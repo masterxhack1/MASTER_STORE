@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTER STORE - لوحة الإدارة</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="prices.js"></script>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="login-modal">
+        <div class="login-content glassmorphism">
+            <h2>تسجيل الدخول - لوحة الإدارة</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="اسم المستخدم" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="كلمة المرور" required>
+                </div>
+                <button type="submit" class="login-button">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar glassmorphism">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>MASTER STORE</span>
+                </div>
+                <div class="admin-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span>مدير النظام</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-section="orders">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>طلبات الشحن</span>
+                        <span class="badge" id="pendingCount">0</span>
+                    </li>
+                    <li class="nav-item" data-section="statistics">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>الإحصائيات</span>
+                    </li>
+                    <li class="nav-item" data-section="prices">
+                        <i class="fas fa-tags"></i>
+                        <span>إدارة الأسعار</span>
+                    </li>
+                    <li class="nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </li>
+                    <li class="nav-item logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>تسجيل الخروج</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header glassmorphism">
+                <h1 id="pageTitle">طلبات الشحن</h1>
+                <div class="header-actions">
+                    <button class="refresh-btn" onclick="loadOrders()">
+                        <i class="fas fa-sync-alt"></i>
+                        تحديث
+                    </button>
+                </div>
+            </header>
+
+            <!-- Statistics Cards -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card glassmorphism">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingOrders">0</h3>
+                            <p>طلبات معلقة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card glassmorphism">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="completedOrders">0</h3>
+                            <p>طلبات مكتملة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card glassmorphism">
+                        <div class="stat-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="cancelledOrders">0</h3>
+                            <p>طلبات ملغية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card glassmorphism">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">0</h3>
+                            <p>إجمالي الإيرادات</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="ordersSection" class="content-section">
+                <div class="section-header">
+                    <h2>طلبات الشحن الجديدة</h2>
+                    <div class="filter-options">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="all">جميع الطلبات</option>
+                            <option value="pending">معلقة</option>
+                            <option value="completed">مكتملة</option>
+                            <option value="cancelled">ملغية</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="orders-container" id="ordersContainer">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section id="statisticsSection" class="content-section" style="display: none;">
+                <h2>الإحصائيات التفصيلية</h2>
+                <div class="charts-container">
+                    <div class="chart-card glassmorphism">
+                        <h3>طلبات اليوم</h3>
+                        <canvas id="dailyChart"></canvas>
+                    </div>
+                    <div class="chart-card glassmorphism">
+                        <h3>الألعاب الأكثر طلباً</h3>
+                        <canvas id="gamesChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prices Section -->
+            <section id="pricesSection" class="content-section" style="display: none;">
+                <h2>إدارة أسعار الألعاب</h2>
+                <div class="prices-container">
+                    <!-- Free Fire Prices -->
+                    <div class="game-price-card glassmorphism">
+                        <div class="game-header">
+                            <div class="game-info">
+                                <i class="fas fa-fire game-icon"></i>
+                                <h3>Free Fire</h3>
+                            </div>
+                            <button class="add-price-btn" onclick="addNewPrice('freefire')">
+                                <i class="fas fa-plus"></i>
+                                إضافة سعر جديد
+                            </button>
+                        </div>
+                        <div class="prices-list" id="freefire-prices">
+                            <!-- Prices will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- PUBG Prices -->
+                    <div class="game-price-card glassmorphism">
+                        <div class="game-header">
+                            <div class="game-info">
+                                <i class="fas fa-crosshairs game-icon"></i>
+                                <h3>PUBG Mobile</h3>
+                            </div>
+                            <button class="add-price-btn" onclick="addNewPrice('pubg')">
+                                <i class="fas fa-plus"></i>
+                                إضافة سعر جديد
+                            </button>
+                        </div>
+                        <div class="prices-list" id="pubg-prices">
+                            <!-- Prices will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- TikTok Prices -->
+                    <div class="game-price-card glassmorphism">
+                        <div class="game-header">
+                            <div class="game-info">
+                                <i class="fab fa-tiktok game-icon"></i>
+                                <h3>TikTok</h3>
+                            </div>
+                            <button class="add-price-btn" onclick="addNewPrice('tiktok')">
+                                <i class="fas fa-plus"></i>
+                                إضافة سعر جديد
+                            </button>
+                        </div>
+                        <div class="prices-list" id="tiktok-prices">
+                            <!-- Prices will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Roblox Prices -->
+                    <div class="game-price-card glassmorphism">
+                        <div class="game-header">
+                            <div class="game-info">
+                                <i class="fas fa-cube game-icon"></i>
+                                <h3>Roblox</h3>
+                            </div>
+                            <button class="add-price-btn" onclick="addNewPrice('roblox')">
+                                <i class="fas fa-plus"></i>
+                                إضافة سعر جديد
+                            </button>
+                        </div>
+                        <div class="prices-list" id="roblox-prices">
+                            <!-- Prices will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="content-section" style="display: none;">
+                <h2>إعدادات النظام</h2>
+                <div class="settings-container">
+                    <div class="setting-card glassmorphism">
+                        <h3>أرقام الدفع</h3>
+                        <div class="payment-numbers">
+                            <div class="payment-input">
+                                <label>فودافون كاش:</label>
+                                <input type="text" id="vodafoneNumber" value="01092376753">
+                            </div>
+                            <div class="payment-input">
+                                <label>أورانج كاش:</label>
+                                <input type="text" id="orangeNumber" value="01273075752">
+                            </div>
+                        </div>
+                        <button class="save-btn">حفظ التغييرات</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content glassmorphism">
+            <span class="close">&times;</span>
+            <h2>تفاصيل الطلب</h2>
+            <div id="orderDetails">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Price Edit Modal -->
+    <div id="priceModal" class="modal">
+        <div class="modal-content glassmorphism">
+            <span class="close" onclick="closePriceModal()">&times;</span>
+            <h2 id="priceModalTitle">إضافة سعر جديد</h2>
+            <form id="priceForm">
+                <div class="form-group">
+                    <label for="priceAmount">الكمية:</label>
+                    <input type="text" id="priceAmount" placeholder="مثال: 100 جوهرة" required>
+                </div>
+                <div class="form-group">
+                    <label for="priceValue">السعر (بالجنيه):</label>
+                    <input type="number" id="priceValue" placeholder="20" min="1" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="save-price-btn">حفظ</button>
+                    <button type="button" class="cancel-btn" onclick="closePriceModal()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
+
